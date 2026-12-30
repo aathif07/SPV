@@ -1,5 +1,5 @@
-import { Pool } from "pg";
-import { drizzle } from "drizzle-orm/node-postgres";
+import mysql, { type Pool } from "mysql2/promise";
+import { drizzle } from "drizzle-orm/mysql2";
 import * as schema from "./schema";
 
 declare global {
@@ -12,16 +12,19 @@ function createPool(): Pool {
   if (!connectionString) {
     throw new Error("DATABASE_URL is not set. Add it to .env (see .env.example).");
   }
-  return new Pool({
-    connectionString,
-    max: 5,
-    idleTimeoutMillis: 30_000,
-    connectionTimeoutMillis: 10_000,
+  return mysql.createPool({
+    uri: connectionString,
+    connectionLimit: 5,
+    idleTimeout: 30_000,
+    connectTimeout: 10_000,
+    charset: "utf8mb4",
+    // Timestamps are stored as UTC.
+    timezone: "Z",
   });
 }
 
 const pool = globalThis.__spvPool ?? createPool();
 if (process.env.NODE_ENV !== "production") globalThis.__spvPool = pool;
 
-export const db = drizzle(pool, { schema });
+export const db = drizzle(pool, { schema, mode: "default" });
 export { schema };

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { requireAdmin } from "../../../lib/auth";
-import { isStorageConfigured } from "../../../lib/s3";
 import { emptyPostForm } from "../../../lib/post-form-values";
 import AdminShell from "../../../components/admin-shell";
 import PostForm from "../../../components/post-form";
@@ -23,7 +22,7 @@ export default async function NewPostPage() {
           <h1>New Post</h1>
         </div>
       </div>
-      <PostForm initial={emptyPostForm()} storageConfigured={isStorageConfigured()} />
+      <PostForm initial={emptyPostForm()} />
     </AdminShell>
   );
 }

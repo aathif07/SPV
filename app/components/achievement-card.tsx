@@ -17,7 +17,7 @@ export default function AchievementCard({ item, index }: { item: Achievement; in
       </div>
       {item.imageUrl ? (
         <div className="sp-ach-img">
-          {/* Uploaded images can live on S3, so they bypass the image optimiser. */}
+          {/* Uploaded images are served by /api/media, so they bypass the image optimiser. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={toMediaUrl(item.imageUrl)} alt={item.imageAlt ?? ""} loading="lazy" />
         </div>

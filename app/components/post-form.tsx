@@ -42,10 +42,8 @@ function slugify(value: string): string {
 
 export default function PostForm({
   initial,
-  storageConfigured,
 }: {
   initial: PostFormValues;
-  storageConfigured: boolean;
 }) {
   const [values, setValues] = useState<PostFormValues>(initial);
   const [tab, setTab] = useState<"en" | "ta">("en");
@@ -330,12 +328,6 @@ export default function PostForm({
               }}
             />
 
-            {storageConfigured ? null : (
-              <p className="field-hint">
-                Image storage is not connected yet. Configure the S3 settings before
-                uploading a cover image.
-              </p>
-            )}
 
             <label className="field">
               Image description (alt text)

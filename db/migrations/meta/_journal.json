@@ -1,19 +1,12 @@
 {
   "version": "7",
-  "dialect": "postgresql",
+  "dialect": "mysql",
   "entries": [
     {
       "idx": 0,
-      "version": "7",
-      "when": 1790067743213,
-      "tag": "0000_orange_avengers",
-      "breakpoints": true
-    },
-    {
-      "idx": 1,
-      "version": "7",
-      "when": 1791376694210,
-      "tag": "0001_achievements",
+      "version": "5",
+      "when": 1798653378970,
+      "tag": "0000_initial",
       "breakpoints": true
     }
   ]

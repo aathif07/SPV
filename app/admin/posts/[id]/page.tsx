@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { requireAdmin } from "../../../lib/auth";
-import { isStorageConfigured } from "../../../lib/s3";
 import { getPostById } from "../../../lib/posts";
 import { toPostForm } from "../../../lib/post-form-values";
 import AdminShell from "../../../components/admin-shell";
@@ -44,7 +43,7 @@ export default async function EditPostPage({
           </a>
         ) : null}
       </div>
-      <PostForm initial={toPostForm(post)} storageConfigured={isStorageConfigured()} />
+      <PostForm initial={toPostForm(post)} />
     </AdminShell>
   );
 }

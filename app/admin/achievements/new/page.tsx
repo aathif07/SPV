@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { requireAdmin } from "../../../lib/auth";
-import { isStorageConfigured } from "../../../lib/s3";
 import { nextSortOrder } from "../../../lib/achievements";
 import { emptyAchievementForm } from "../../../lib/achievement-form-values";
 import AdminShell from "../../../components/admin-shell";
@@ -25,7 +24,7 @@ export default async function NewAchievementPage() {
           <h1>New achievement</h1>
         </div>
       </div>
-      <AchievementForm initial={emptyAchievementForm(sortOrder)} storageConfigured={isStorageConfigured()} />
+      <AchievementForm initial={emptyAchievementForm(sortOrder)} />
     </AdminShell>
   );
 }

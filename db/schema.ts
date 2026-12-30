@@ -1,34 +1,45 @@
 import {
-  pgTable,
+  mysqlTable,
   text,
-  uuid,
+  mediumtext,
   varchar,
-  timestamp,
+  datetime,
   index,
-  integer,
+  int,
   boolean,
-} from "drizzle-orm/pg-core";
+} from "drizzle-orm/mysql-core";
+
+/*
+ * MySQL / MariaDB (Hostinger). Ids and timestamps are filled in by the app, so
+ * a new row is complete before it is written. Bodies are `mediumtext` because
+ * `text` stops at 64 KB, which long Tamil articles can reach.
+ */
+const id = () =>
+  varchar("id", { length: 36 }).primaryKey().$defaultFn(() => crypto.randomUUID());
+
+const timestamp = (name: string) => datetime(name, { fsp: 3 });
+const createdNow = (name: string) => timestamp(name).notNull().$defaultFn(() => new Date());
 
 /** People who can sign in to /admin. */
-export const adminUsers = pgTable("admin_users", {
-  id: uuid("id").primaryKey().defaultRandom(),
+export const adminUsers = mysqlTable("admin_users", {
+  id: id(),
   email: varchar("email", { length: 255 }).notNull().unique(),
   passwordHash: text("password_hash").notNull(),
   name: varchar("name", { length: 120 }).notNull(),
-  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  createdAt: createdNow("created_at"),
 });
 
 /** Server-side sessions. Only the hash of the cookie token is stored. */
-export const sessions = pgTable(
+export const sessions = mysqlTable(
   "sessions",
   {
-    id: uuid("id").primaryKey().defaultRandom(),
-    tokenHash: text("token_hash").notNull().unique(),
-    userId: uuid("user_id")
+    id: id(),
+    tokenHash: varchar("token_hash", { length: 64 }).notNull().unique(),
+    userId: varchar("user_id", { length: 36 })
       .notNull()
       .references(() => adminUsers.id, { onDelete: "cascade" }),
-    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
-    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    expiresAt: timestamp("expires_at").notNull(),
+    createdAt: createdNow("created_at"),
   },
   (table) => [index("sessions_user_id_idx").on(table.userId)],
 );
@@ -37,22 +48,22 @@ export const sessions = pgTable(
  * Blog posts. Every reader-facing string exists in English and Tamil; the
  * Tamil columns are optional so a post can go out in one language first.
  */
-export const posts = pgTable(
+export const posts = mysqlTable(
   "posts",
   {
-    id: uuid("id").primaryKey().defaultRandom(),
+    id: id(),
     slug: varchar("slug", { length: 255 }).notNull().unique(),
 
     titleEn: varchar("title_en", { length: 300 }).notNull(),
     titleTa: varchar("title_ta", { length: 300 }),
 
     // Short description shown on the blog listing card.
-    excerptEn: text("excerpt_en").notNull().default(""),
+    excerptEn: text("excerpt_en").notNull().$defaultFn(() => ""),
     excerptTa: text("excerpt_ta"),
 
     // Full article body, stored as HTML from the rich text editor.
-    contentEn: text("content_en").notNull().default(""),
-    contentTa: text("content_ta"),
+    contentEn: mediumtext("content_en").notNull().$defaultFn(() => ""),
+    contentTa: mediumtext("content_ta"),
 
     coverImageUrl: text("cover_image_url"),
     coverImageAlt: varchar("cover_image_alt", { length: 300 }),
@@ -60,12 +71,12 @@ export const posts = pgTable(
     category: varchar("category", { length: 80 }),
     status: varchar("status", { length: 16 }).notNull().default("draft"),
 
-    publishedAt: timestamp("published_at", { withTimezone: true }),
-    authorId: uuid("author_id").references(() => adminUsers.id, {
+    publishedAt: timestamp("published_at"),
+    authorId: varchar("author_id", { length: 36 }).references(() => adminUsers.id, {
       onDelete: "set null",
     }),
-    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
-    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+    createdAt: createdNow("created_at"),
+    updatedAt: createdNow("updated_at"),
   },
   (table) => [
     index("posts_status_published_at_idx").on(table.status, table.publishedAt),
@@ -76,22 +87,22 @@ export const posts = pgTable(
  * Achievements shown as cards on the homepage and on /achievements. Ordered
  * by `sortOrder`; Tamil columns are optional, as with posts.
  */
-export const achievements = pgTable(
+export const achievements = mysqlTable(
   "achievements",
   {
-    id: uuid("id").primaryKey().defaultRandom(),
+    id: id(),
     slug: varchar("slug", { length: 255 }).notNull().unique(),
 
     titleEn: varchar("title_en", { length: 300 }).notNull(),
     titleTa: varchar("title_ta", { length: 300 }),
 
     // One or two sentences for the card.
-    summaryEn: text("summary_en").notNull().default(""),
+    summaryEn: text("summary_en").notNull().$defaultFn(() => ""),
     summaryTa: text("summary_ta"),
 
     // Full write-up for the detail page, stored as HTML.
-    contentEn: text("content_en").notNull().default(""),
-    contentTa: text("content_ta"),
+    contentEn: mediumtext("content_en").notNull().$defaultFn(() => ""),
+    contentTa: mediumtext("content_ta"),
 
     imageUrl: text("image_url"),
     imageAlt: varchar("image_alt", { length: 300 }),
@@ -100,11 +111,11 @@ export const achievements = pgTable(
     // Renders the card in solid red.
     highlight: boolean("highlight").notNull().default(false),
 
-    sortOrder: integer("sort_order").notNull().default(0),
+    sortOrder: int("sort_order").notNull().default(0),
     status: varchar("status", { length: 16 }).notNull().default("published"),
 
-    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
-    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+    createdAt: createdNow("created_at"),
+    updatedAt: createdNow("updated_at"),
   },
   (table) => [index("achievements_status_sort_idx").on(table.status, table.sortOrder)],
 );

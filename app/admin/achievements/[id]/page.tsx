@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { requireAdmin } from "../../../lib/auth";
-import { isStorageConfigured } from "../../../lib/s3";
 import { getAchievementById } from "../../../lib/achievements";
 import { toAchievementForm } from "../../../lib/achievement-form-values";
 import AdminShell from "../../../components/admin-shell";
@@ -35,7 +34,7 @@ export default async function EditAchievementPage({ params }: { params: Promise<
           </a>
         ) : null}
       </div>
-      <AchievementForm initial={toAchievementForm(item)} storageConfigured={isStorageConfigured()} />
+      <AchievementForm initial={toAchievementForm(item)} />
     </AdminShell>
   );
 }

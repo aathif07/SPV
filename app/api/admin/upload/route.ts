@@ -1,4 +1,4 @@
-import { uploadObject } from "@/app/lib/s3";
+import { uploadObject } from "@/app/lib/storage";
 import { requireAdminApi } from "@/app/lib/post-payload";
 
 export const dynamic = "force-dynamic";
@@ -32,16 +32,9 @@ export async function POST(request: Request) {
   }
 
   try {
-    const uploaded = await uploadObject(file.name, file.type, await file.arrayBuffer());
-    if (!uploaded) {
-      return Response.json(
-        { error: "Image storage is not configured. Set the S3_* variables in Dokploy." },
-        { status: 503 },
-      );
-    }
-    return Response.json(uploaded);
+    return Response.json(await uploadObject(file.name, file.type, await file.arrayBuffer()));
   } catch (error) {
-    console.error("S3 upload failed", error);
-    return Response.json({ error: "Image upload failed. Check the storage configuration." }, { status: 502 });
+    console.error("Image upload failed", error);
+    return Response.json({ error: "Image upload failed. Check the upload folder." }, { status: 502 });
   }
 }

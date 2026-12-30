@@ -99,7 +99,7 @@ export async function listPublishedPosts(limit = 50, offset = 0): Promise<Post[]
 
 export async function countPublishedPosts(): Promise<number> {
   const rows = await db
-    .select({ count: sql<number>`count(*)::int` })
+    .select({ count: sql<number>`count(*)`.mapWith(Number) })
     .from(posts)
     .where(eq(posts.status, "published"));
   return rows[0]?.count ?? 0;
@@ -124,17 +124,18 @@ export async function getPostById(id: string): Promise<Post | null> {
 }
 
 export async function createPost(input: PostInput, authorId: string): Promise<Post> {
-  const rows = await db.insert(posts).values({ ...input, authorId }).returning();
-  return rows[0];
+  // MySQL has no RETURNING, so pick the id first and read the row back.
+  const id = crypto.randomUUID();
+  await db.insert(posts).values({ ...input, id, authorId });
+  return (await getPostById(id))!;
 }
 
 export async function updatePost(id: string, input: PostInput): Promise<Post | null> {
-  const rows = await db
+  await db
     .update(posts)
     .set({ ...input, updatedAt: new Date() })
-    .where(eq(posts.id, id))
-    .returning();
-  return rows[0] ?? null;
+    .where(eq(posts.id, id));
+  return getPostById(id);
 }
 
 export async function deletePost(id: string): Promise<void> {

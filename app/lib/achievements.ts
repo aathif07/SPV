@@ -82,22 +82,23 @@ export async function getAchievementById(id: string): Promise<Achievement | null
 
 /** The next free position, so new cards land at the end of the rail. */
 export async function nextSortOrder(): Promise<number> {
-  const rows = await db.select({ max: sql<number>`coalesce(max(${achievements.sortOrder}), 0)::int` }).from(achievements);
+  const rows = await db.select({ max: sql<number>`coalesce(max(${achievements.sortOrder}), 0)`.mapWith(Number) }).from(achievements);
   return (rows[0]?.max ?? 0) + 10;
 }
 
 export async function createAchievement(input: AchievementInput): Promise<Achievement> {
-  const rows = await db.insert(achievements).values(input).returning();
-  return rows[0];
+  // MySQL has no RETURNING, so pick the id first and read the row back.
+  const id = crypto.randomUUID();
+  await db.insert(achievements).values({ ...input, id });
+  return (await getAchievementById(id))!;
 }
 
 export async function updateAchievement(id: string, input: AchievementInput): Promise<Achievement | null> {
-  const rows = await db
+  await db
     .update(achievements)
     .set({ ...input, updatedAt: new Date() })
-    .where(eq(achievements.id, id))
-    .returning();
-  return rows[0] ?? null;
+    .where(eq(achievements.id, id));
+  return getAchievementById(id);
 }
 
 export async function deleteAchievement(id: string): Promise<void> {

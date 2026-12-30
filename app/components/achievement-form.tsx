@@ -36,10 +36,8 @@ function slugify(value: string): string {
 
 export default function AchievementForm({
   initial,
-  storageConfigured,
 }: {
   initial: AchievementFormValues;
-  storageConfigured: boolean;
 }) {
   const [values, setValues] = useState<AchievementFormValues>(initial);
   const [tab, setTab] = useState<"en" | "ta">("en");
@@ -251,9 +249,6 @@ export default function AchievementForm({
                 if (file) await uploadImage(file);
               }}
             />
-            {storageConfigured ? null : (
-              <p className="field-hint">Image storage is not connected yet. Configure the S3 settings before uploading.</p>
-            )}
             <label className="field">
               Image description (alt text)
               <input value={values.imageAlt} onChange={(event) => set("imageAlt", event.target.value)} placeholder="What the photo shows" />

@@ -192,3 +192,13 @@ Image storage is a separate service — see [docs/S3-SETUP.md](docs/S3-SETUP.md)
 
 - [vinext Documentation](https://github.com/cloudflare/vinext)
 - [Drizzle D1 Guide](https://orm.drizzle.team/docs/get-started/d1-new)
+
+## Hostinger deployment (`hostinger` branch)
+
+This branch uses MySQL and stores admin uploads on disk, so it replaces the
+PostgreSQL, S3 and Dokploy notes above.
+
+- Node.js 22, build `npm run build`, start `npm start`.
+- Environment: `DATABASE_URL` (see `.env.example`) and optionally `UPLOAD_DIR`.
+- First database setup: import the SQL export in phpMyAdmin, or run
+  `npm run db:migrate` on an empty database.

@@ -4,7 +4,7 @@
  *   npm run admin:create
  *   npm run admin:create -- me@example.com "My Name" "my-password"
  */
-import { Pool } from "pg";
+import mysql from "mysql2/promise";
 import { createInterface } from "node:readline/promises";
 import { webcrypto as crypto } from "node:crypto";
 
@@ -55,18 +55,16 @@ if (password.length < 8) {
   process.exit(1);
 }
 
-const pool = new Pool({ connectionString, max: 1 });
+const pool = mysql.createPool({ uri: connectionString, connectionLimit: 1, charset: "utf8mb4", timezone: "Z" });
 try {
   const passwordHash = await hashPassword(password);
-  const { rows } = await pool.query(
-    `insert into admin_users (email, password_hash, name)
-     values ($1, $2, $3)
-     on conflict (email) do update
-       set password_hash = excluded.password_hash, name = excluded.name
-     returning id, email, name`,
-    [email, passwordHash, name.trim()],
+  await pool.query(
+    `insert into admin_users (id, email, password_hash, name, created_at)
+     values (?, ?, ?, ?, ?)
+     on duplicate key update password_hash = values(password_hash), name = values(name)`,
+    [crypto.randomUUID(), email, passwordHash, name.trim(), new Date()],
   );
-  console.log(`Admin ready: ${rows[0].email} (${rows[0].name})`);
+  console.log(`Admin ready: ${email} (${name.trim()})`);
   console.log("Sign in at /admin/login");
 } catch (error) {
   console.error("Failed:", error.message);
