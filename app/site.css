@@ -341,15 +341,29 @@ form.sp-card .sp-btn{width:100%;justify-content:center;margin-top:20px;padding:1
 .sp-post-cover{position:relative;margin:40px 28px 56px 0}
 .sp-post-cover::before{content:"";position:absolute;inset:24px -24px -24px 24px;background:var(--red);border-radius:var(--r)}
 .sp-post-cover img{position:relative;width:100%;height:auto;border-radius:var(--r);background:#ece8e2}
-.sp-post-body{font-size:18px;line-height:1.8;color:#2a2622}
-.sp-post-body > *{margin-bottom:22px}
-.sp-post-body h2,.sp-post-body h3,.sp-post-body h4{font-family:var(--display);text-transform:uppercase;line-height:1.05;color:var(--black);margin:44px 0 14px}
-.sp-post-body h2{font-size:34px}.sp-post-body h3{font-size:27px}.sp-post-body h4{font-size:22px}
-.sp-post-body[lang="ta"] :is(h2,h3,h4){font-family:var(--tamil);font-weight:800;text-transform:none}
-.sp-post-body ul,.sp-post-body ol{padding-left:24px}
-.sp-post-body li{margin-bottom:8px}
+/* Post body: a note sheet with a margin rule. */
+.sp-post-body{position:relative;font-size:18px;line-height:1.8;color:#2a2622;background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:0 18px 44px rgba(13,13,13,.06);padding:clamp(28px,5vw,52px) clamp(20px,5vw,56px) clamp(28px,5vw,52px) clamp(38px,7vw,84px);overflow-wrap:break-word}
+.sp-post-body::before{content:"";position:absolute;top:0;bottom:0;left:clamp(20px,4vw,48px);width:2px;background:rgba(211,38,48,.28)}
+.sp-post-body > *{margin:0 0 20px}
+.sp-post-body > :last-child{margin-bottom:0}
+.sp-post-body > p:first-child:has(> strong:first-child){font-size:14px;letter-spacing:.04em;color:var(--muted);padding-bottom:16px;border-bottom:1px dashed var(--line);margin-bottom:26px}
+.sp-post-body > p:first-child > strong:first-child{color:var(--red);text-transform:uppercase;letter-spacing:.12em;margin-right:6px}
+.sp-post-body h2,.sp-post-body h3,.sp-post-body h4{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:1.1;color:var(--black);margin:44px 0 18px}
+.sp-post-body h2{font-size:32px;padding-bottom:12px;border-bottom:1px solid var(--line);position:relative}
+.sp-post-body h2::after{content:"";position:absolute;left:0;bottom:-2px;width:56px;height:3px;background:var(--red)}
+.sp-post-body h3{font-size:26px}.sp-post-body h4{font-size:22px}
+.sp-post-body > :first-child:is(h2,h3,h4){margin-top:0}
+.sp-post-body[lang="ta"] :is(h2,h3,h4){font-family:var(--tamil);font-weight:800;text-transform:none;line-height:1.4}
+.sp-post-body ul,.sp-post-body ol{background:var(--paper);border-radius:14px;padding:18px 22px 18px 46px}
+.sp-post-body ul{list-style:disc}
+.sp-post-body ol{list-style:decimal}
+.sp-post-body li{margin-bottom:8px;padding-left:4px}
+.sp-post-body li:last-child{margin-bottom:0}
+.sp-post-body li > p{margin:0}
+.sp-post-body li::marker{color:var(--red);font-weight:700}
 .sp-post-body a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
-.sp-post-body img{max-width:100%;height:auto;border-radius:18px}
+.sp-post-body figure{margin-inline:0}
+.sp-post-body img{display:block;max-width:100%;height:auto;margin-inline:auto;border-radius:18px}
 .sp-post-body blockquote{font-family:var(--serif);font-size:26px;line-height:1.3;color:var(--black);border-left:4px solid var(--red);padding-left:20px;margin:34px 0}
 .sp-post-body hr{border:0;border-top:1px solid var(--line);margin:40px 0}
 .sp-post-body pre{background:var(--black);color:#f4f4f4;padding:18px;border-radius:14px;overflow-x:auto;font-size:14px}
@@ -367,7 +381,8 @@ form.sp-card .sp-btn{width:100%;justify-content:center;margin-top:20px;padding:1
   .sp .lang-toggle button{flex:1}
   .sp-blog-grid{grid-template-columns:1fr;gap:16px}
   .sp-blog-feature{border-radius:var(--r)}
-  .sp-post-body{font-size:17px}
+  .sp-post-body{font-size:16.5px}
+  .sp-post-body ul,.sp-post-body ol{padding:14px 14px 14px 34px}
   .sp-post-cover{margin:30px 16px 40px 0}
   .sp-post-cover::before{inset:16px -16px -16px 16px}
   .sp-post-foot{display:grid;justify-content:stretch}
