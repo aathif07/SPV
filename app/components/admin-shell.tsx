@@ -22,6 +22,7 @@ export default function AdminShell({
         <nav className="admin-nav" aria-label="Admin navigation">
           <a href="/admin">Posts</a>
           <PlainLink href="/admin/achievements">Achievements</PlainLink>
+          <PlainLink href="/admin/messages">Messages</PlainLink>
           <a href="/blog" target="_blank" rel="noopener noreferrer">
             View blog ↗
           </a>

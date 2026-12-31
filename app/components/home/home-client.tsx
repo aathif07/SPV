@@ -97,10 +97,30 @@ export function LangToggle() {
 const topics = ["Suggestion", "Grievance", "Invitation", "Media"];
 
 export function ConnectForm() {
-  const [sent, setSent] = useState(false);
-  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
+  const [error, setError] = useState("");
+
+  const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setSent(true);
+    const body = Object.fromEntries(new FormData(event.currentTarget));
+    setError("");
+    setStatus("sending");
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      if (response.ok) {
+        setStatus("sent");
+        return;
+      }
+      const data = (await response.json().catch(() => null)) as { error?: string } | null;
+      setError(data?.error ?? "Could not send your message. Please try again.");
+    } catch {
+      setError("Could not send your message. Please check your connection.");
+    }
+    setStatus("idle");
   };
 
   return (
@@ -112,21 +132,24 @@ export function ConnectForm() {
           <label key={topic}><input type="radio" name="topic" value={topic} defaultChecked={index === 0} /><span>{topic}</span></label>
         ))}
       </div>
+      {/* Honeypot: hidden from people, filled in by spam bots. */}
+      <div className="sp-hp" aria-hidden="true"><input name="website" tabIndex={-1} autoComplete="off" /></div>
       <div className="sp-fgrid">
-        <div className="sp-field"><label htmlFor="sp-name">Name</label><input id="sp-name" name="name" placeholder="Your full name" /></div>
-        <div className="sp-field"><label htmlFor="sp-mobile">Mobile number</label><input id="sp-mobile" name="mobile" placeholder="+91" inputMode="tel" /></div>
+        <div className="sp-field"><label htmlFor="sp-name">Name</label><input id="sp-name" name="name" placeholder="Your full name" required maxLength={120} autoComplete="name" /></div>
+        <div className="sp-field"><label htmlFor="sp-mobile">Mobile number</label><input id="sp-mobile" name="mobile" type="tel" placeholder="+91" required maxLength={20} autoComplete="tel" /></div>
         <div className="sp-field"><label htmlFor="sp-district">District</label>
           <select id="sp-district" name="district" defaultValue="">
             <option value="" disabled>Select district</option>
             {["Coimbatore", "Chennai", "Madurai", "Tiruppur", "Salem"].map(d => <option key={d}>{d}</option>)}
           </select>
         </div>
-        <div className="sp-field"><label htmlFor="sp-constituency">Constituency</label><input id="sp-constituency" name="constituency" placeholder="e.g. Thondamuthur" /></div>
-        <div className="sp-field sp-full"><label htmlFor="sp-message">Message</label><textarea id="sp-message" name="message" placeholder="Write your message…" /></div>
+        <div className="sp-field"><label htmlFor="sp-constituency">Constituency</label><input id="sp-constituency" name="constituency" placeholder="e.g. Thondamuthur" maxLength={120} /></div>
+        <div className="sp-field sp-full"><label htmlFor="sp-message">Message</label><textarea id="sp-message" name="message" placeholder="Write your message…" required maxLength={4000} /></div>
       </div>
-      <button className="sp-btn sp-btn-red" type="submit" disabled={sent}>
-        {sent ? "✓ Thank you — message received" : <>Submit your message <span className="sp-arr">→</span></>}
+      <button className="sp-btn sp-btn-red" type="submit" disabled={status !== "idle"}>
+        {status === "sent" ? "✓ Thank you — message received" : status === "sending" ? "Sending…" : <>Submit your message <span className="sp-arr">→</span></>}
       </button>
+      {error ? <div className="sp-form-error" role="alert">{error}</div> : null}
       <div className="sp-privacy">Your details are used only to respond to your message.</div>
     </form>
   );

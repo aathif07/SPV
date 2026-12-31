@@ -120,6 +120,24 @@ export const achievements = mysqlTable(
   (table) => [index("achievements_status_sort_idx").on(table.status, table.sortOrder)],
 );
 
+/** Submissions from the "Share your voice" form on the homepage. */
+export const messages = mysqlTable(
+  "messages",
+  {
+    id: id(),
+    topic: varchar("topic", { length: 32 }).notNull(),
+    name: varchar("name", { length: 120 }).notNull(),
+    mobile: varchar("mobile", { length: 20 }).notNull(),
+    district: varchar("district", { length: 80 }),
+    constituency: varchar("constituency", { length: 120 }),
+    message: text("message").notNull(),
+    createdAt: createdNow("created_at"),
+  },
+  (table) => [index("messages_created_at_idx").on(table.createdAt)],
+);
+
+export type Message = typeof messages.$inferSelect;
+export type NewMessage = typeof messages.$inferInsert;
 export type AdminUser = typeof adminUsers.$inferSelect;
 export type Post = typeof posts.$inferSelect;
 export type NewPost = typeof posts.$inferInsert;

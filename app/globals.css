@@ -863,6 +863,7 @@ body,main{background:#fff}
 }
 .admin-status.is-published { background: #e6f4ea; color: #16794a; }
 .admin-status.is-draft { background: #f2f2f2; color: #5d5d5d; }
+.admin-message { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; min-width: 240px; }
 .admin-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; white-space: nowrap; }
 .admin-link, .admin-link-danger {
   border: 0;

@@ -210,7 +210,6 @@ header.sp-main .sp-wrap{display:flex;align-items:center;justify-content:space-be
 .sp-clist a:hover{border-color:var(--red);background:#1a1a1a}
 .sp-clist .sp-ic{width:40px;height:40px;border-radius:10px;background:#1e1e1e;display:grid;place-items:center;flex:none}
 .sp-clist .sp-ic svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:1.8}
-.sp-clist a.sp-wa .sp-ic{background:#1fa855}
 .sp-clist small{display:block;color:#8a837c;font-size:12px}
 .sp-clist b{font-size:15px}
 form.sp-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:clamp(24px,4vw,44px)}
@@ -229,6 +228,8 @@ form.sp-card .sp-sub{color:var(--muted);font-size:14px;margin-bottom:24px}
 .sp-field input:focus,.sp-field select:focus,.sp-field textarea:focus{outline:0;border-color:var(--black);background:#fff;box-shadow:0 0 0 4px rgba(211,38,48,.12)}
 .sp-field textarea{min-height:120px;resize:vertical}
 form.sp-card .sp-btn{width:100%;justify-content:center;margin-top:20px;padding:18px}
+.sp-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.sp-form-error{color:var(--red);font-size:13px;font-weight:600;text-align:center;margin-top:12px}
 .sp-privacy{font-size:12px;color:var(--muted);text-align:center;margin-top:12px}
 
 /* CTA BAND + FOOTER */
@@ -249,9 +250,6 @@ form.sp-card .sp-btn{width:100%;justify-content:center;margin-top:20px;padding:1
 .sp-socials a:hover{background:var(--red);border-color:var(--red)}
 .sp-socials svg{width:18px;height:18px;fill:#fff}
 .sp-fbot{border-top:1px solid #262626;padding:22px 0;display:flex;justify-content:space-between;font-size:13px;flex-wrap:wrap;gap:10px}
-.sp-wa-float{position:fixed;right:20px;bottom:20px;z-index:60;width:58px;height:58px;border-radius:50%;background:#1fa855;display:grid;place-items:center;box-shadow:0 12px 28px rgba(0,0,0,.25);transition:.25s}
-.sp-wa-float:hover{transform:scale(1.08)}
-.sp-wa-float svg{width:28px;height:28px;fill:#fff}
 
 /* reveal */
 .sp-js .sp-rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}

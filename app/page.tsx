@@ -288,8 +288,13 @@ export default async function Home() {
             <div className="sp-ta-sub" lang="ta">உங்கள் குரல் முக்கியம்</div>
             <p>Leadership begins with listening. Whether you have a suggestion, concern, idea or message, your voice deserves to be heard.</p>
             <div className="sp-clist">
-              <PlainLink href="#connect" className="sp-wa"><span className="sp-ic"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 19z" /></svg></span><span><small>WhatsApp helpline</small><b>+91 XXXXX XXXXX</b></span></PlainLink>
-              <PlainLink href="#connect"><span className="sp-ic"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 5l9 7 9-7" /></svg></span><span><small>Email the office</small><b>office@example.in</b></span></PlainLink>
+              {[
+                ["Facebook", "SPVelumaniOffl", "https://www.facebook.com/SPVelumaniOffl", "M14 8h3V4h-3c-2.8 0-4 1.8-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"],
+                ["X / Twitter", "@SPVelumaniOffl", "https://x.com/SPVelumaniOffl", "M4 4h4.5l4 5.5L17 4h3l-6 7.4L21 20h-4.5l-4.4-6L7 20H4l6.6-8z"],
+                ["Instagram", "@spvelumanioffl", "https://www.instagram.com/spvelumanioffl/", "M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zm5 5a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm5.5-1.5v.01"],
+              ].map(([label, handle, href, icon]) => (
+                <PlainLink key={label} href={href} target="_blank" rel="noopener noreferrer"><span className="sp-ic"><svg viewBox="0 0 24 24"><path d={icon} /></svg></span><span><small>{label}</small><b>{handle}</b></span></PlainLink>
+              ))}
               <PlainLink href="#connect"><span className="sp-ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z" /><circle cx="12" cy="10" r="2.5" /></svg></span><span><small>Constituency office</small><b>Thondamuthur, Coimbatore</b></span></PlainLink>
             </div>
           </div>
